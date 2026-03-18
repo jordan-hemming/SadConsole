@@ -12480,64 +12480,6 @@
         <member name="M:SadConsole.UI.ControlHost.OnDeserialized(System.Runtime.Serialization.StreamingContext)">
             <inheritdoc/>
         </member>
-        <member name="T:SadConsole.UI.ControlsConsole">
-            <summary>
-            A basic console that can contain controls.
-            </summary>
-        </member>
-        <member name="P:SadConsole.UI.ControlsConsole.Controls">
-            <summary>
-            The controls host holding all the controls.
-            </summary>
-        </member>
-        <member name="M:SadConsole.UI.ControlsConsole.#ctor(System.Int32,System.Int32)">
-            <summary>
-            Creates a new console.
-            </summary>
-            <param name="width">The width in cells of the surface.</param>
-            <param name="height">The height in cells of the surface.</param>
-        </member>
-        <member name="M:SadConsole.UI.ControlsConsole.#ctor(System.Int32,System.Int32,SadConsole.ColoredGlyphBase[])">
-            <summary>
-            Creates a new screen object that can render a surface. Uses the specified cells to generate the surface.
-            </summary>
-            <param name="width">The width in cells of the surface.</param>
-            <param name="height">The height in cells of the surface.</param>
-            <param name="initialCells">The initial cells to seed the surface.</param>
-        </member>
-        <member name="M:SadConsole.UI.ControlsConsole.#ctor(System.Int32,System.Int32,System.Int32,System.Int32)">
-            <summary>
-            Creates a new console with the specified width and height, with <see cref="F:SadRogue.Primitives.Color.Transparent"/> for the background and <see cref="F:SadRogue.Primitives.Color.White"/> for the foreground.
-            </summary>
-            <param name="width">The visible width of the console in cells.</param>
-            <param name="height">The visible height of the console in cells.</param>
-            <param name="bufferWidth">The total width of the console in cells.</param>
-            <param name="bufferHeight">The total height of the console in cells.</param>
-        </member>
-        <member name="M:SadConsole.UI.ControlsConsole.#ctor(System.Int32,System.Int32,System.Int32,System.Int32,SadConsole.ColoredGlyphBase[])">
-            <summary>
-            Creates a console with the specified width and height, with <see cref="F:SadRogue.Primitives.Color.Transparent"/> for the background and <see cref="F:SadRogue.Primitives.Color.White"/> for the foreground.
-            </summary>
-            <param name="width">The width of the console in cells.</param>
-            <param name="height">The height of the console in cells.</param>
-            <param name="bufferWidth">The total width of the console in cells.</param>
-            <param name="bufferHeight">The total height of the console in cells.</param>
-            <param name="initialCells">The cells to seed the console with. If <see langword="null"/>, creates the cells for you.</param>
-        </member>
-        <member name="M:SadConsole.UI.ControlsConsole.#ctor(SadConsole.ICellSurface,SadConsole.IFont,System.Nullable{SadRogue.Primitives.Point})">
-            <summary>
-            Creates a new console using the existing surface.
-            </summary>
-            <param name="surface">The surface.</param>
-            <param name="font">The font to use with the surface.</param>
-            <param name="fontSize">The font size.</param>
-        </member>
-        <member name="M:SadConsole.UI.ControlsConsole.ToString">
-            <summary>
-            Returns the value "Console (Controls)".
-            </summary>
-            <returns>The string "Console (Controls)".</returns>
-        </member>
         <member name="T:SadConsole.UI.Controls.Button">
             <summary>
             Simple button control with a height of 1.
@@ -15090,252 +15032,6 @@
         <member name="M:SadConsole.UI.Controls.TextBox.UpdateAndRedraw(System.TimeSpan)">
             <inheritdoc/>
         </member>
-        <member name="T:SadConsole.UI.Controls.TextEditor">
-            <summary>
-            A multi-line text editor control that supports scrolling and text editing.
-            </summary>
-        </member>
-        <member name="P:SadConsole.UI.Controls.TextEditor.Text">
-            <summary>
-            Gets or sets the text content of the editor.
-            </summary>
-        </member>
-        <member name="P:SadConsole.UI.Controls.TextEditor.LineCount">
-            <summary>
-            Gets the number of lines in the editor.
-            </summary>
-        </member>
-        <member name="P:SadConsole.UI.Controls.TextEditor.CaretPosition">
-            <summary>
-            Gets or sets the caret position as a 2D point (X = column, Y = line).
-            </summary>
-        </member>
-        <member name="P:SadConsole.UI.Controls.TextEditor.ScrollOffset">
-            <summary>
-            Gets or sets the scroll offset for the editor.
-            </summary>
-        </member>
-        <member name="P:SadConsole.UI.Controls.TextEditor.MaxHorizontalScroll">
-            <summary>
-            Gets the maximum scroll offset for the horizontal scrollbar.
-            </summary>
-        </member>
-        <member name="P:SadConsole.UI.Controls.TextEditor.MaxVerticalScroll">
-            <summary>
-            Gets the maximum scroll offset for the vertical scrollbar.
-            </summary>
-        </member>
-        <member name="P:SadConsole.UI.Controls.TextEditor.IsEditing">
-            <summary>
-            Gets or sets whether the editor is currently in editing mode.
-            </summary>
-        </member>
-        <member name="P:SadConsole.UI.Controls.TextEditor.MaxLength">
-            <summary>
-            Gets or sets the maximum number of characters allowed in the editor.
-            </summary>
-        </member>
-        <member name="P:SadConsole.UI.Controls.TextEditor.WordWrap">
-            <summary>
-            Gets or sets whether word wrap is enabled.
-            </summary>
-        </member>
-        <member name="P:SadConsole.UI.Controls.TextEditor.ShowLineNumbers">
-            <summary>
-            Gets or sets whether line numbers are displayed.
-            </summary>
-        </member>
-        <member name="P:SadConsole.UI.Controls.TextEditor.DisableKeyboard">
-            <summary>
-            Disables the keyboard which turns off keyboard input and hides the cursor.
-            </summary>
-        </member>
-        <member name="P:SadConsole.UI.Controls.TextEditor.CaretEffect">
-            <summary>
-            The style to use for the caret.
-            </summary>
-        </member>
-        <member name="E:SadConsole.UI.Controls.TextEditor.TextChanged">
-            <summary>
-            Raised when the text has changed.
-            </summary>
-        </member>
-        <member name="E:SadConsole.UI.Controls.TextEditor.TextChangedPreview">
-            <summary>
-            Raised before the text has changed and allows the change to be cancelled.
-            </summary>
-        </member>
-        <member name="E:SadConsole.UI.Controls.TextEditor.KeyPressed">
-            <summary>
-            Raised when a key is pressed on the editor.
-            </summary>
-        </member>
-        <member name="E:SadConsole.UI.Controls.TextEditor.CaretPositionChanged">
-            <summary>
-            Raised when the caret position changes.
-            </summary>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.#ctor(System.Int32,System.Int32)">
-            <summary>
-            Creates a new instance of the text editor.
-            </summary>
-            <param name="width">The width of the editor.</param>
-            <param name="height">The height of the editor.</param>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.GetLine(System.Int32)">
-            <summary>
-            Gets the text at a specific line.
-            </summary>
-            <param name="lineIndex">The line index.</param>
-            <returns>The text at the specified line.</returns>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.SetLine(System.Int32,System.String)">
-            <summary>
-            Sets the text at a specific line.
-            </summary>
-            <param name="lineIndex">The line index.</param>
-            <param name="text">The text to set.</param>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.InsertLine(System.Int32,System.String)">
-            <summary>
-            Inserts a new line at the specified position.
-            </summary>
-            <param name="lineIndex">The line index to insert at.</param>
-            <param name="text">The text for the new line.</param>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.RemoveLine(System.Int32)">
-            <summary>
-            Removes a line at the specified position.
-            </summary>
-            <param name="lineIndex">The line index to remove.</param>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.ScrollToCaret">
-            <summary>
-            Scrolls the editor to make the caret visible.
-            </summary>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.ScrollToLine(System.Int32)">
-            <summary>
-            Scrolls the editor to a specific line.
-            </summary>
-            <param name="lineIndex">The line index to scroll to.</param>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.ValidateCaretPosition">
-            <summary>
-            Validates the caret position and adjusts scroll offset if necessary.
-            </summary>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.GetMaxLineLength">
-            <summary>
-            Gets the maximum line length in the editor.
-            </summary>
-            <returns>The maximum line length.</returns>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.InitializeScrollbars">
-            <summary>
-            Initializes the scrollbars for the editor.
-            </summary>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.ProcessTextInput(SadConsole.Input.AsciiKey)">
-            <summary>
-            Processes text input and handles special keys.
-            </summary>
-            <param name="key">The key that was pressed.</param>
-            <returns>True if the key was handled.</returns>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.ProcessSpecialKeys(SadConsole.Input.AsciiKey)">
-            <summary>
-            Processes special key commands.
-            </summary>
-            <param name="key">The key that was pressed.</param>
-            <returns>True if the key was handled.</returns>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.InsertNewLine">
-            <summary>
-            Inserts a new line at the current caret position.
-            </summary>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.ProcessBackspace">
-            <summary>
-            Processes the backspace key.
-            </summary>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.ProcessDelete">
-            <summary>
-            Processes the delete key.
-            </summary>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.MoveCaretLeft">
-            <summary>
-            Moves the caret to the left.
-            </summary>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.MoveCaretRight">
-            <summary>
-            Moves the caret to the right.
-            </summary>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.MoveCaretUp">
-            <summary>
-            Moves the caret up.
-            </summary>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.MoveCaretDown">
-            <summary>
-            Moves the caret down.
-            </summary>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.MoveCaretToLineStart">
-            <summary>
-            Moves the caret to the start of the current line.
-            </summary>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.MoveCaretToLineEnd">
-            <summary>
-            Moves the caret to the end of the current line.
-            </summary>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.MoveCaretPageUp">
-            <summary>
-            Moves the caret up by one page.
-            </summary>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.MoveCaretPageDown">
-            <summary>
-            Moves the caret down by one page.
-            </summary>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.ProcessKeyboard(SadConsole.Input.Keyboard)">
-            <inheritdoc/>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.ProcessMouse(SadConsole.Input.MouseScreenObjectState)">
-            <inheritdoc/>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.Resize(System.Int32,System.Int32)">
-            <inheritdoc/>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.CheckKeyPressCancel(SadConsole.Input.AsciiKey)">
-            <summary>
-            Raises the <see cref="E:SadConsole.UI.Controls.TextEditor.KeyPressed"/> event and returns <see langword="true"/> if the keypress was cancelled.
-            </summary>
-            <param name="key">The key to use with the event.</param>
-            <returns><see langword="true"/> to indicate that the keypress should be considered cancelled.</returns>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.UpdateAndRedraw(System.TimeSpan)">
-            <inheritdoc/>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.DrawTextContent(SadRogue.Primitives.Color,SadRogue.Primitives.Color)">
-            <summary>
-            Draws the text content of the editor.
-            </summary>
-        </member>
-        <member name="M:SadConsole.UI.Controls.TextEditor.FilterSpecialCharacters(System.String)">
-            <summary>
-            Filters out special characters that shouldn't be displayed in the text.
-            </summary>
-            <param name="text">The text to filter.</param>
-            <returns>The filtered text with special characters handled appropriately.</returns>
-        </member>
         <member name="T:SadConsole.UI.Controls.ToggleButtonBase">
             <summary>
             Base class for toggle button controls, such as <see cref="T:SadConsole.UI.Controls.CheckBox"/> and <see cref="T:SadConsole.UI.Controls.RadioButton"/>.
@@ -15424,6 +15120,64 @@
         </member>
         <member name="M:SadConsole.UI.Controls.ToggleSwitch.UpdateAndRedraw(System.TimeSpan)">
             <inheritdoc/>
+        </member>
+        <member name="T:SadConsole.UI.ControlsConsole">
+            <summary>
+            A basic console that can contain controls.
+            </summary>
+        </member>
+        <member name="P:SadConsole.UI.ControlsConsole.Controls">
+            <summary>
+            The controls host holding all the controls.
+            </summary>
+        </member>
+        <member name="M:SadConsole.UI.ControlsConsole.#ctor(System.Int32,System.Int32)">
+            <summary>
+            Creates a new console.
+            </summary>
+            <param name="width">The width in cells of the surface.</param>
+            <param name="height">The height in cells of the surface.</param>
+        </member>
+        <member name="M:SadConsole.UI.ControlsConsole.#ctor(System.Int32,System.Int32,SadConsole.ColoredGlyphBase[])">
+            <summary>
+            Creates a new screen object that can render a surface. Uses the specified cells to generate the surface.
+            </summary>
+            <param name="width">The width in cells of the surface.</param>
+            <param name="height">The height in cells of the surface.</param>
+            <param name="initialCells">The initial cells to seed the surface.</param>
+        </member>
+        <member name="M:SadConsole.UI.ControlsConsole.#ctor(System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Creates a new console with the specified width and height, with <see cref="F:SadRogue.Primitives.Color.Transparent"/> for the background and <see cref="F:SadRogue.Primitives.Color.White"/> for the foreground.
+            </summary>
+            <param name="width">The visible width of the console in cells.</param>
+            <param name="height">The visible height of the console in cells.</param>
+            <param name="bufferWidth">The total width of the console in cells.</param>
+            <param name="bufferHeight">The total height of the console in cells.</param>
+        </member>
+        <member name="M:SadConsole.UI.ControlsConsole.#ctor(System.Int32,System.Int32,System.Int32,System.Int32,SadConsole.ColoredGlyphBase[])">
+            <summary>
+            Creates a console with the specified width and height, with <see cref="F:SadRogue.Primitives.Color.Transparent"/> for the background and <see cref="F:SadRogue.Primitives.Color.White"/> for the foreground.
+            </summary>
+            <param name="width">The width of the console in cells.</param>
+            <param name="height">The height of the console in cells.</param>
+            <param name="bufferWidth">The total width of the console in cells.</param>
+            <param name="bufferHeight">The total height of the console in cells.</param>
+            <param name="initialCells">The cells to seed the console with. If <see langword="null"/>, creates the cells for you.</param>
+        </member>
+        <member name="M:SadConsole.UI.ControlsConsole.#ctor(SadConsole.ICellSurface,SadConsole.IFont,System.Nullable{SadRogue.Primitives.Point})">
+            <summary>
+            Creates a new console using the existing surface.
+            </summary>
+            <param name="surface">The surface.</param>
+            <param name="font">The font to use with the surface.</param>
+            <param name="fontSize">The font size.</param>
+        </member>
+        <member name="M:SadConsole.UI.ControlsConsole.ToString">
+            <summary>
+            Returns the value "Console (Controls)".
+            </summary>
+            <returns>The string "Console (Controls)".</returns>
         </member>
         <member name="T:SadConsole.UI.KeyPressEventArgs">
             <summary>
@@ -15521,7 +15275,6 @@
             <summary>
             Has the basic appearances of each control state.
             </summary>
-        </mem>
         </member>
         <member name="P:SadConsole.UI.ThemeStates.Normal">
             <summary>
@@ -15708,7 +15461,7 @@
             Creates a new window.
             </summary>
             <param name="width">The width in cells of the surface.</param>
-            <param name="height">The height in face.</param>
+            <param name="height">The height in cells of the surface.</param>
         </member>
         <member name="M:SadConsole.UI.Window.#ctor(System.Int32,System.Int32,SadConsole.ColoredGlyphBase[])">
             <summary>
@@ -16050,7 +15803,7 @@
             <returns>A color with the red channel altered.</returns>
         </member>
         <member name="M:SadRogue.Primitives.ColorExtensions2.SetGreen(SadRogue.Primitives.Color,System.Byte)">
-            <summary>      <summary>
+            <summary>
             Returns a new color with the green channel set to the specified value.
             </summary>
             <param name="color">Object instance.</param>
@@ -16119,7 +15872,7 @@
             <param name="value">The string parser color command.</param>
             <param name="keepR">Indicates that command wanted to keep the Red color channel.</param>
             <param name="keepG">Indicates that command wanted to keep the Green color channel.</param>
-            pB">Indicates that command wanted to keep the Blue color channel.</param>
+            <param name="keepB">Indicates that command wanted to keep the Blue color channel.</param>
             <param name="keepA">Indicates that command wanted to keep the Alpha color channel.</param>
             <param name="useDefault">Indicates that command wanted to use the default values passed.</param>
             <returns></returns>
@@ -16187,6 +15940,4 @@
             <summary>Supports searching for characters in or not in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz".</summary>
         </member>
     </members>
-</doc>
-mbers>
 </doc>
