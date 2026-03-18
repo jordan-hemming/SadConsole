@@ -4,7 +4,7 @@ using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Linq;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using SadConsole.Components;
 using SadConsole.Input;
 using SadRogue.Primitives;
@@ -15,7 +15,6 @@ namespace SadConsole;
 /// A generic object processed by SadConsole. Provides parent/child, components, and position.
 /// </summary>
 [DataContract]
-[JsonObject(memberSerialization: MemberSerialization.OptIn)]
 public partial class ScreenObject : IScreenObject
 {
     [DataMember(Name = "Position")]
@@ -57,6 +56,7 @@ public partial class ScreenObject : IScreenObject
     public uint SortOrder { get; set; }
 
     /// <inheritdoc/>
+    [JsonIgnore]
     public ScreenObjectCollection Children { get; protected set; }
 
     /// <summary>
@@ -72,6 +72,7 @@ public partial class ScreenObject : IScreenObject
     }
 
     /// <inheritdoc/>
+    [JsonIgnore]
     public IScreenObject? Parent
     {
         get => _parentObject;
@@ -126,6 +127,7 @@ public partial class ScreenObject : IScreenObject
     }
 
     /// <inheritdoc/>
+    [JsonIgnore]
     public Point AbsolutePosition { get; protected set; }
 
     /// <inheritdoc/>
@@ -161,6 +163,7 @@ public partial class ScreenObject : IScreenObject
     }
 
     /// <inheritdoc/>
+    [JsonIgnore]
     public bool IsFocused
     {
         get => _isFocused;

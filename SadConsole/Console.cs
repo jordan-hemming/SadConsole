@@ -1,6 +1,6 @@
 ﻿using System.Linq;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using SadConsole.Components;
 using SadRogue.Primitives;
 
@@ -10,12 +10,12 @@ namespace SadConsole;
 /// A surface that has a cursor.
 /// </summary>
 [DataContract]
-[JsonObject(MemberSerialization = MemberSerialization.OptIn)]
 public partial class Console : ScreenSurface
 {
     /// <summary>
     /// The virtual cursor reference.
     /// </summary>
+    [JsonIgnore]
     public Cursor Cursor { get; protected set; }
 
     /// <summary>

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using SadConsole.Renderers;
 using SadRogue.Primitives;
 
@@ -11,7 +11,6 @@ namespace SadConsole;
 /// A <see cref="ScreenObject"/> that displays an animated set of <see cref="ICellSurface"/> surfaces.
 /// </summary>
 [DataContract]
-[JsonObject(MemberSerialization = MemberSerialization.OptIn)]
 public partial class AnimatedScreenObject : ScreenObject, IScreenSurface
 {
     private TimeSpan _animatedTime;

@@ -3,7 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using Newtonsoft.Json;
+using System.Text.Json;
+using SadConsole.Serialization;
 using SadConsole.Input;
 using SadConsole.Renderers;
 using SadRogue.Primitives;
@@ -348,20 +349,15 @@ public abstract partial class GameHost : IDisposable
     {
         try
         {
-            var settings = new Newtonsoft.Json.JsonSerializerSettings()
-            {
-                TypeNameHandling = Newtonsoft.Json.TypeNameHandling.All
-            };
-
             IFont masterFont;
 
             try
             {
-                masterFont = SadConsole.Serializer.Load<IFont>(font, false, settings);
+                masterFont = SadConsole.Serializer.Load<SadFont>(font, false);
             }
-            catch (JsonSerializationException j)
+            catch (JsonException j)
             {
-                throw new JsonSerializationException("Unable to load font. You either have a malformed json file, or you're missing the $type declaration as the first entry of the json content:\n \"$type\": \"SadConsole.SadFont, SadConsole\",", j);
+                throw new JsonException("Unable to load font. You either have a malformed json file, or you're missing the $type declaration as the first entry of the json content:\n \"$type\": \"SadConsole.SadFont, SadConsole\",", j);
             }
 
             if (Fonts.TryGetValue(masterFont.Name, out IFont? value))
@@ -464,14 +460,9 @@ public abstract partial class GameHost : IDisposable
 
             SerializerPathHint = "";
 
-            var masterFont = (SadFont)Newtonsoft.Json.JsonConvert.DeserializeObject(
+            var masterFont = JsonSerializer.Deserialize<SadFont>(
                 sr.ReadToEnd(),
-                typeof(SadFont),
-                new Newtonsoft.Json.JsonSerializerSettings()
-                {
-                    TypeNameHandling = Newtonsoft.Json.TypeNameHandling.All,
-                    Converters = null!
-                })!;
+                SadConsoleJsonContext.Default.Options)!;
 
             Fonts.Add(masterFont.Name, masterFont);
 

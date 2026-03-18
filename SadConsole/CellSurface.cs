@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using SadRogue.Primitives;
 using SadRogue.Primitives.GridViews;
 
@@ -11,7 +11,6 @@ namespace SadConsole;
 /// An array of <see cref="ColoredGlyphBase"/> objects used to represent a 2D surface.
 /// </summary>
 [DataContract]
-[JsonObject(MemberSerialization = MemberSerialization.OptIn)]
 public class CellSurface : ICellSurface, ICellSurfaceResize, ICellSurfaceSettable
 {
     private bool _isDirty = true;
@@ -51,13 +50,16 @@ public class CellSurface : ICellSurface, ICellSurfaceResize, ICellSurfaceSettabl
     /// Returns this object.
     /// </summary>
     [IgnoreDataMember]
+    [JsonIgnore]
     public ICellSurface Surface => this;
 
     /// <inheritdoc />
     [IgnoreDataMember]
+    [JsonIgnore]
     public Effects.EffectsManager Effects { get; protected set; }
 
     /// <inheritdoc />
+    [JsonIgnore]
     public bool IsDirty
     {
         get => _isDirty;
@@ -91,6 +93,7 @@ public class CellSurface : ICellSurface, ICellSurfaceResize, ICellSurfaceSettabl
     public int DefaultGlyph { get; set; }
 
     /// <inheritdoc />
+    [JsonIgnore]
     public Rectangle View
     {
         get => _viewArea.Area;
@@ -103,6 +106,7 @@ public class CellSurface : ICellSurface, ICellSurfaceResize, ICellSurfaceSettabl
     }
 
     /// <inheritdoc />
+    [JsonIgnore]
     public int ViewWidth
     {
         get => _viewArea.Area.Width;
@@ -115,6 +119,7 @@ public class CellSurface : ICellSurface, ICellSurfaceResize, ICellSurfaceSettabl
     }
 
     /// <inheritdoc />
+    [JsonIgnore]
     public int ViewHeight
     {
         get => _viewArea.Area.Height;
@@ -127,22 +132,27 @@ public class CellSurface : ICellSurface, ICellSurfaceResize, ICellSurfaceSettabl
     }
 
     /// <inheritdoc />
+    [JsonIgnore]
     public Rectangle Area => _viewArea.BoundingBox;
 
     /// <summary>
     /// The total width of the surface.
     /// </summary>
+    [JsonIgnore]
     public int Width => _viewArea.BoundingBox.Width;
 
     /// <summary>
     /// The total height of the surface.
     /// </summary>
+    [JsonIgnore]
     public int Height => _viewArea.BoundingBox.Height;
 
     /// <inheritdoc />
+    [JsonIgnore]
     public bool IsScrollable => Height != _viewArea.Area.Height || Width != _viewArea.Area.Width;
 
     /// <inheritdoc />
+    [JsonIgnore]
     public Point ViewPosition
     {
         get => _viewArea.Area.Position;
@@ -161,6 +171,7 @@ public class CellSurface : ICellSurface, ICellSurfaceResize, ICellSurfaceSettabl
     /// <summary>
     /// The count of glyphs this surface contains.
     /// </summary>
+    [JsonIgnore]
     public int Count => Cells.Length;
 
     /// <inheritdoc />

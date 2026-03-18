@@ -1,7 +1,19 @@
 ﻿using System;
+using System.Text.Json.Serialization;
 using SadConsole.Input;
 
 namespace SadConsole.Components;
+
+/// <summary>
+/// A component that can be added to a <see cref="IScreenObject"/>.
+/// </summary>
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
+[JsonDerivedType(typeof(Cursor), "SadConsole.Components.Cursor")]
+[JsonDerivedType(typeof(Entities.AnimatedAppearanceComponent), "SadConsole.Entities.AnimatedAppearanceComponent")]
+[JsonDerivedType(typeof(SurfaceComponentFollowTarget), "SadConsole.Components.SurfaceComponentFollowTarget")]
+[JsonDerivedType(typeof(Timer), "SadConsole.Components.Timer")]
+[JsonDerivedType(typeof(Entities.EntityManager), "SadConsole.Entities.EntityManager")]
+[JsonDerivedType(typeof(UI.ControlHost), "SadConsole.UI.ControlHost")]
 
 /// <summary>
 /// A component that can be added to a <see cref="IScreenObject"/>.

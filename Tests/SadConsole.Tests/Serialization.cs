@@ -1,25 +1,77 @@
 ﻿using System;
 using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using SadConsole.Components;
+using SadConsole.Serialization;
 using SadRogue.Primitives;
 
 namespace SadConsole.Tests
 {
+    // ---------------------------------------------------------------------------
+    // Component1 is an app-defined IComponent subtype. In a NativeAOT application
+    // the host app must register every custom type it wants to round-trip through
+    // the serializer. The test demonstrates that pattern: build custom options that
+    // add Component1 to IComponent's polymorphic discriminator table.
+    // ---------------------------------------------------------------------------
+    internal class Component1 : LogicComponent
+    {
+        public string Name { get; set; } = string.Empty;
+
+        public override void Render(IScreenObject host, TimeSpan delta) => throw new NotImplementedException();
+        public override void Update(IScreenObject host, TimeSpan delta) => throw new NotImplementedException();
+    }
+
+    // ---------------------------------------------------------------------------
+    // App-side serializer context covering app-specific types.
+    // ---------------------------------------------------------------------------
+    [JsonSerializable(typeof(Component1))]
+    internal partial class TestJsonContext : JsonSerializerContext { }
+
     [TestClass]
     public class Serialization
     {
-        class Component1 : Components.LogicComponent
+        /// <summary>
+        /// Creates serializer options for app code that has custom IComponent types.
+        /// Uses a TypeInfoResolver modifier to add Component1 to IComponent's
+        /// polymorphic derived-type list — the NativeAOT-compatible way to extend
+        /// the library's polymorphism contract from outside the library.
+        /// </summary>
+        private static JsonSerializerOptions CreateTestOptions()
         {
-            public string Name { get; set; }
+            var options = SadConsoleJsonContext.CreateOptions();
 
-            public override void Render(IScreenObject host, TimeSpan delta) => throw new NotImplementedException();
-            public override void Update(IScreenObject host, TimeSpan delta) => throw new NotImplementedException();
+            // Combine SadConsole's built-in context with the test context (which knows
+            // about Component1), then apply a modifier that injects Component1 into
+            // IComponent's polymorphic derived-type list. This is the NativeAOT-compatible
+            // pattern for extending the library's polymorphism contract from outside.
+            options.TypeInfoResolver = JsonTypeInfoResolver
+                .Combine(options.TypeInfoResolver!, TestJsonContext.Default)
+                .WithAddedModifier(typeInfo =>
+                {
+                    if (typeInfo.Type != typeof(IComponent)) return;
+
+                    typeInfo.PolymorphismOptions ??= new JsonPolymorphismOptions
+                    {
+                        TypeDiscriminatorPropertyName = "$type",
+                    };
+
+                    typeInfo.PolymorphismOptions.DerivedTypes.Add(
+                        new JsonDerivedType(typeof(Component1), "SadConsole.Tests.Component1"));
+                });
+
+            return options;
         }
 
         [TestMethod]
         public void ScreenObject_SaveLoad()
         {
             new SadConsole.Tests.BasicGameHost();
+
+            var options = CreateTestOptions();
+
             ScreenObject obj = new ScreenObject();
             obj.Position = (10, 10);
             obj.IsEnabled = false;
@@ -34,7 +86,6 @@ namespace SadConsole.Tests
             obj2.UseKeyboard = false;
             obj2.UseMouse = true;
 
-            //SadConsole.ScreenSurface obj3 = new SadConsole.ScreenSurface(10, 10);
             ScreenObject obj3 = new ScreenObject();
             obj3.Position = (44, 44);
             obj3.IsEnabled = true;
@@ -51,8 +102,8 @@ namespace SadConsole.Tests
             obj.SadComponents.Add(comp1);
             obj2.SadComponents.Add(comp2);
 
-            SadConsole.Serializer.Save(obj, "test.file", false);
-            var newObj = SadConsole.Serializer.Load<ScreenObject>("test.file", false);
+            SadConsole.Serializer.Save(obj, "test.file", false, options);
+            var newObj = SadConsole.Serializer.Load<ScreenObject>("test.file", false, options);
 
             Assert.AreEqual(obj.Position, newObj.Position);
             Assert.AreEqual(obj.IsEnabled, newObj.IsEnabled);
@@ -85,6 +136,8 @@ namespace SadConsole.Tests
         {
             new SadConsole.Tests.BasicGameHost();
 
+            var options = CreateTestOptions();
+
             Point decoratorSpot = (5, 5);
             CellDecorator decorator = new(Color.Purple, 22, Mirror.Horizontal);
 
@@ -114,8 +167,8 @@ namespace SadConsole.Tests
             obj.SadComponents.Add(comp1);
             obj2.SadComponents.Add(comp2);
 
-            SadConsole.Serializer.Save(obj, "test.file", false);
-            var newObj = SadConsole.Serializer.Load<SadConsole.ScreenSurface>("test.file", false);
+            SadConsole.Serializer.Save(obj, "test.file", false, options);
+            var newObj = SadConsole.Serializer.Load<SadConsole.ScreenSurface>("test.file", false, options);
 
             Assert.AreEqual(obj.Position, newObj.Position);
             Assert.AreEqual(obj.IsEnabled, newObj.IsEnabled);
@@ -158,11 +211,6 @@ namespace SadConsole.Tests
         {
             new SadConsole.Tests.BasicGameHost();
 
-            // CreateStatic uses
-            //   AnimationDuration = 1;
-            //   Repeat = true;
-            //   Name = "default";
-
             AnimatedScreenObject animation = AnimatedScreenObject.CreateStatic(10, 10, 10, 0.5d);
             animation.Name = "Static Frames";
             animation.Center = (2, 2);
@@ -194,13 +242,12 @@ namespace SadConsole.Tests
             new SadConsole.Tests.BasicGameHost();
 
             IFont font = SadConsole.GameHost.Instance.DefaultFont;
-            
+
             var json = SadConsole.Serializer.Serialize(font);
             var restored = SadConsole.Serializer.Deserialize<SadFont>(json);
 
             Assert.IsNotNull(restored);
             Assert.AreEqual(font.Name, restored.Name);
-            
         }
     }
 }

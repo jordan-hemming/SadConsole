@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using SadConsole.Components;
 using SadConsole.Renderers;
 using SadRogue.Primitives;
@@ -12,7 +12,6 @@ namespace SadConsole;
 public partial class AnimatedScreenObject
 {
     [DataMember(Name = "Font")]
-    [JsonConverter(typeof(SerializedTypes.FontJsonConverter))]
     private IFont _font;
     [DataMember(Name = "FontSize")]
     private Point _fontSize;
@@ -34,14 +33,15 @@ public partial class AnimatedScreenObject
     protected int NewFrameHeight;
 
     /// <inheritdoc/>
+    [JsonIgnore]
     public bool ForceRendererRefresh { get; set; }
 
     /// <inheritdoc/>
+    [JsonIgnore]
     public virtual string DefaultRendererName { get; } = Renderers.Constants.RendererNames.Default;
 
     /// <inheritdoc/>
     [DataMember]
-    [JsonConverter(typeof(SerializedTypes.RendererJsonConverter))]
     public IRenderer? Renderer { get; set; }
     /// <summary>
     /// The surface this screen object represents.
@@ -54,6 +54,7 @@ public partial class AnimatedScreenObject
     /// <summary>
     /// When <see langword="true"/>, indicates that the animation needs to be redrawn; otherwise <see langword="false"/>.
     /// </summary>
+    [JsonIgnore]
     public bool IsDirty { get; set; }
 
     /// <inheritdoc/>
@@ -97,6 +98,7 @@ public partial class AnimatedScreenObject
     }
 
     /// <inheritdoc/>
+    [JsonIgnore]
     public Rectangle AbsoluteArea => new(AbsolutePosition.X, AbsolutePosition.Y, WidthPixels, HeightPixels);
 
     /// <inheritdoc/>
@@ -112,41 +114,49 @@ public partial class AnimatedScreenObject
     }
 
     /// <inheritdoc/>
+    [JsonIgnore]
     public int WidthPixels => Frames[CurrentFrameIndexValue].View.Width * FontSize.X;
 
 
     /// <inheritdoc/>
+    [JsonIgnore]
     public int HeightPixels => Frames[CurrentFrameIndexValue].View.Height * FontSize.Y;
 
     /// <summary>
     /// The total width of the console.
     /// </summary>
+    [JsonIgnore]
     public int Width => Frames[CurrentFrameIndexValue].Width;
 
 
     /// <summary>
     /// The total height of the console.
     /// </summary>
+    [JsonIgnore]
     public int Height => Frames[CurrentFrameIndexValue].Height;
 
     /// <summary>
     /// Gets or sets the visible width of the surface in cells.
     /// </summary>
+    [JsonIgnore]
     public int ViewWidth { get => Frames[CurrentFrameIndexValue].ViewWidth; set => Frames[CurrentFrameIndexValue].ViewWidth = value; }
 
     /// <summary>
     /// Gets or sets the visible height of the surface in cells.
     /// </summary>
+    [JsonIgnore]
     public int ViewHeight { get => Frames[CurrentFrameIndexValue].ViewHeight; set => Frames[CurrentFrameIndexValue].ViewHeight = value; }
 
     /// <summary>
     /// The position of the view within the console.
     /// </summary>
+    [JsonIgnore]
     public Point ViewPosition { get => Frames[CurrentFrameIndexValue].ViewPosition; set => Frames[CurrentFrameIndexValue].ViewPosition = value; }
 
     /// <summary>
     /// Gets the current animation frame surface. A shortcut for <code>Frames[CurrentFrameIndex]</code>
     /// </summary>
+    [JsonIgnore]
     public ICellSurface CurrentFrame => Frames[CurrentFrameIndexValue];
 
     /// <summary>
@@ -162,7 +172,7 @@ public partial class AnimatedScreenObject
     /// </summary>
     /// <param name="name">The name of the animation.</param>
     /// <param name="frames">The frames that make up the animation.</param>
-    public AnimatedScreenObject(string name, IEnumerable<ICellSurface> frames) : this(name,GameHost.Instance.DefaultFont, GameHost.Instance.DefaultFont.GetFontSize(GameHost.Instance.DefaultFontSize), frames)
+    public AnimatedScreenObject(string name, IEnumerable<ICellSurface> frames) : this(name, GameHost.Instance.DefaultFont, GameHost.Instance.DefaultFont.GetFontSize(GameHost.Instance.DefaultFontSize), new List<ICellSurface>(frames))
     {
         if (Frames.Count == 0) throw new ArgumentOutOfRangeException(nameof(frames), "Collection of frames must have at least 1 element.");
 
@@ -203,13 +213,13 @@ public partial class AnimatedScreenObject
     /// <param name="fontSize">The size of the font.</param>
     /// <param name="frames">The frames that make up the animation.</param>
     [JsonConstructor]
-    public AnimatedScreenObject(string name, IFont font, Point fontSize, IEnumerable<ICellSurface> frames)
+    public AnimatedScreenObject(string name, IFont font, Point fontSize, List<ICellSurface> frames)
     {
         Name = name;
         Font = font;
         FontSize = fontSize;
 
-        Frames = new List<ICellSurface>(frames);
+        Frames = frames;
 
         NewFrameWidth = Frames[0].Width;
         NewFrameHeight = Frames[0].Height;

@@ -2,6 +2,7 @@
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Diagnostics.CodeAnalysis;
+using System.Text.Json.Serialization;
 using SadConsole.Components;
 
 namespace SadConsole;
@@ -34,6 +35,7 @@ public partial class ScreenObject : IScreenObject
     protected List<IComponent> ComponentsEmpty;
 
     /// <inheritdoc/>
+    [JsonIgnore]
     public ObservableCollection<IComponent> SadComponents { get; protected set; }
 
     /// <inheritdoc/>

@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace SadConsole.Entities;
 
@@ -8,7 +8,6 @@ namespace SadConsole.Entities;
 /// A component for <see cref="Entity"/> that animates the <see cref="Entity.AppearanceSingle"/> property.
 /// </summary>
 [DataContract]
-[JsonObject(MemberSerialization = MemberSerialization.OptIn)]
 public class AnimatedAppearanceComponent : Components.UpdateComponent
 {
     [DataMember] private ColoredGlyphAndEffect[] _frames = Array.Empty<ColoredGlyphAndEffect>();

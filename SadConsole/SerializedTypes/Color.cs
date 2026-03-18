@@ -1,6 +1,7 @@
 ﻿#nullable disable
 using System;
-using Newtonsoft.Json;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using SadRogue.Primitives;
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
 
@@ -8,11 +9,16 @@ namespace SadConsole.SerializedTypes;
 
 public class ColorJsonConverter : JsonConverter<Color>
 {
-    public override void WriteJson(JsonWriter writer, Color value, JsonSerializer serializer) =>
-        serializer.Serialize(writer, (ColorSerialized)value);
+    public override Color Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        var dto = JsonSerializer.Deserialize<ColorSerialized>(ref reader, options);
+        return dto;
+    }
 
-    public override Color ReadJson(JsonReader reader, Type objectType, Color existingValue, bool hasExistingValue, JsonSerializer serializer) =>
-        serializer.Deserialize<ColorSerialized>(reader);
+    public override void Write(Utf8JsonWriter writer, Color value, JsonSerializerOptions options)
+    {
+        JsonSerializer.Serialize(writer, (ColorSerialized)value, options);
+    }
 }
 
 public struct ColorSerialized

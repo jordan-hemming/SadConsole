@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using SadConsole.Input;
 using SadConsole.Renderers;
 using SadConsole.Renderers.Constants;
@@ -15,7 +15,6 @@ namespace SadConsole.UI;
 /// Represents a windowed controls console.
 /// </summary>
 [DataContract]
-[JsonObject(memberSerialization: MemberSerialization.OptIn)]
 [System.Diagnostics.DebuggerDisplay("Window")]
 public partial class Window : Console, IWindowData
 {
@@ -32,6 +31,7 @@ public partial class Window : Console, IWindowData
     /// <summary>
     /// The controls host holding all the controls.
     /// </summary>
+    [JsonIgnore]
     public ControlHost Controls { get; }
 
     [DataMember(Name = "Title")]
@@ -88,24 +88,28 @@ public partial class Window : Console, IWindowData
     /// The position of the cell that the window drag started at.
     /// </summary>
     [IgnoreDataMember]
+    [JsonIgnore]
     protected Point CellAtDragPosition { get; set; }
 
     /// <summary>
     /// Temporary value to hold the state of <see cref="IScreenObject.IsExclusiveMouse"/> prior to dragging.
     /// </summary>
     [IgnoreDataMember]
+    [JsonIgnore]
     protected bool PreviousMouseExclusiveDrag { get; set; }
 
     /// <summary>
     /// When <see langword="true"/>, indicates that the window has been added to a parent; otherwise <see langword="false"/>.
     /// </summary>
     [IgnoreDataMember]
+    [JsonIgnore]
     protected bool AddedToParent { get; set; }
 
     /// <summary>
     /// When <see langword="true"/>, indicates that the window is being dragged; otherwise <see langword="false"/>.
     /// </summary>
     [IgnoreDataMember]
+    [JsonIgnore]
     protected bool IsDragging { get; set; }
 
     /// <summary>
@@ -126,6 +130,7 @@ public partial class Window : Console, IWindowData
     /// Gets the whether or not the window is being shown as modal. 
     /// </summary>
     [IgnoreDataMember]
+    [JsonIgnore]
     public bool IsModal { get; private set; }
 
     /// <summary>
@@ -155,6 +160,7 @@ public partial class Window : Console, IWindowData
     /// <summary>
     /// Gets or sets the title displayed on the window.
     /// </summary>
+    [JsonIgnore]
     public string Title
     {
         get => _title;

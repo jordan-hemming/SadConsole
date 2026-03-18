@@ -1,22 +1,28 @@
 ﻿#nullable disable
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
 using System;
-using Newtonsoft.Json;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace SadConsole.SerializedTypes;
 
 public class FontJsonConverter : JsonConverter<IFont>
 {
-    public override void WriteJson(JsonWriter writer, IFont value, JsonSerializer serializer) =>
-        serializer.Serialize(writer, FontSerialized.FromFont(value));
+    public override IFont Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        var dto = JsonSerializer.Deserialize<FontSerialized>(ref reader, options);
+        return FontSerialized.ToFont(dto);
+    }
 
-    public override IFont ReadJson(JsonReader reader, Type objectType, IFont existingValue, bool hasExistingValue, JsonSerializer serializer) =>
-        FontSerialized.ToFont(serializer.Deserialize<FontSerialized>(reader));
+    public override void Write(Utf8JsonWriter writer, IFont value, JsonSerializerOptions options)
+    {
+        JsonSerializer.Serialize(writer, FontSerialized.FromFont(value), options);
+    }
 }
 
 public class FontSerialized
 {
-    public string Name;
+    public string Name { get; set; }
 
     public static FontSerialized FromFont(IFont font) =>
         new() { Name = font.Name };

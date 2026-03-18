@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using Newtonsoft.Json;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using SadRogue.Primitives;
 
 namespace SadConsole.SerializedTypes;
@@ -11,12 +12,17 @@ namespace SadConsole.SerializedTypes;
 public class ColoredGlyphJsonConverter : JsonConverter<ColoredGlyph>
 {
     /// <inheritdoc/>
-    public override void WriteJson(JsonWriter writer, ColoredGlyph? value, JsonSerializer serializer) =>
-        serializer.Serialize(writer, (ColoredGlyphSerialized)value);
+    public override ColoredGlyph Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        var dto = JsonSerializer.Deserialize<ColoredGlyphSerialized>(ref reader, options);
+        return dto!;
+    }
 
     /// <inheritdoc/>
-    public override ColoredGlyph ReadJson(JsonReader reader, Type objectType, ColoredGlyph? existingValue, bool hasExistingValue, JsonSerializer serializer) =>
-        serializer.Deserialize<ColoredGlyphSerialized>(reader);
+    public override void Write(Utf8JsonWriter writer, ColoredGlyph? value, JsonSerializerOptions options)
+    {
+        JsonSerializer.Serialize(writer, (ColoredGlyphSerialized)value!, options);
+    }
 }
 
 /// <summary>

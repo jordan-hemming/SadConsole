@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using SadConsole.Effects;
 using SadRogue.Primitives;
 
@@ -12,7 +12,6 @@ namespace SadConsole;
 /// Represents a string that has foreground and background colors for each character in the string.
 /// </summary>
 [DataContract]
-[JsonObject(MemberSerialization = MemberSerialization.OptIn)]
 public partial class ColoredString : IEnumerable<ColoredGlyphAndEffect>
 {
     [DataMember(Name = "Glyphs")]
@@ -23,6 +22,7 @@ public partial class ColoredString : IEnumerable<ColoredGlyphAndEffect>
     /// </summary>
     /// <param name="index">The index in the string of the <see cref="ColoredGlyphAndEffect"/>.</param>
     /// <returns>The colored glyph representing the character in the string.</returns>
+    [JsonIgnore]
     public ColoredGlyphAndEffect this[int index]
     {
         get => _characters[index];
@@ -32,6 +32,7 @@ public partial class ColoredString : IEnumerable<ColoredGlyphAndEffect>
     /// <summary>
     /// Gets or sets the characters representing this string. When set, first processes the string through <see cref="StringParser.IParser.Parse"/> method from <see cref="ColoredString.Parser"/>.
     /// </summary>
+    [JsonIgnore]
     public string String
     {
         get
@@ -87,6 +88,7 @@ public partial class ColoredString : IEnumerable<ColoredGlyphAndEffect>
     /// <summary>
     /// The total number of <see cref="ColoredGlyphAndEffect"/> characters in the string.
     /// </summary>
+    [JsonIgnore]
     public int Length => _characters.Length;
 
     /// <summary>

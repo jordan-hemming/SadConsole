@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using SadConsole.Effects;
 using SadRogue.Primitives;
 
@@ -47,6 +47,7 @@ public partial class Entity : ScreenObject, IHasID, IHasLayer
     /// <summary>
     /// Indicates this entity's visual appearance has changed.
     /// </summary>
+    [JsonIgnore]
     public bool IsDirty
     {
         get
@@ -71,6 +72,7 @@ public partial class Entity : ScreenObject, IHasID, IHasLayer
     /// <summary>
     /// Treats the <see cref="IPositionable.Position"/> of the entity as if it is pixels and not cells.
     /// </summary>
+    [JsonIgnore]
     public bool UsePixelPositioning
     {
         get => _usePixelPositioning;
@@ -84,6 +86,7 @@ public partial class Entity : ScreenObject, IHasID, IHasLayer
     /// <summary>
     /// The appearance of the entity when <see cref="IsSingleCell"/> is <see langword="true"/>.
     /// </summary>
+    [JsonIgnore]
     public SingleCell? AppearanceSingle
     {
         get => _appearanceSingleCell;
@@ -98,6 +101,7 @@ public partial class Entity : ScreenObject, IHasID, IHasLayer
     /// <summary>
     /// The appearance of the entity when <see cref="IsSingleCell"/> is <see langword="false"/>.
     /// </summary>
+    [JsonIgnore]
     public Animated? AppearanceSurface
     {
         get => _appearanceSurface;
@@ -113,6 +117,7 @@ public partial class Entity : ScreenObject, IHasID, IHasLayer
     /// <summary>
     /// When <see langword="true"/>, indicates that this entity is a single cell entity; otherwise <see langword="false"/> and it's an animated surface entity.
     /// </summary>
+    [JsonIgnore]
     public bool IsSingleCell
     {
         [MemberNotNullWhen(true, nameof(_appearanceSingleCell))]
@@ -132,6 +137,7 @@ public partial class Entity : ScreenObject, IHasID, IHasLayer
     /// <summary>
     /// Unique identifier.
     /// </summary>
+    [JsonIgnore]
     public uint ID { get; protected set; } = IDGenerator++;
 
     /// <summary>
@@ -189,7 +195,7 @@ public partial class Entity : ScreenObject, IHasID, IHasLayer
     public Entity(Color foreground, Color background, int glyph, int zIndex) : this(new SingleCell(foreground, background, glyph), zIndex) { }
 
     [JsonConstructor]
-    private Entity(SingleCell? appearanceSingleCell, Animated? appearanceSurface, bool isSingleCell)
+    internal Entity(SingleCell? appearanceSingleCell, Animated? appearanceSurface, bool isSingleCell)
     {
         _appearanceSingleCell = appearanceSingleCell;
         _appearanceSurface = appearanceSurface;

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.Serialization;
 using System.Text;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using SadConsole.Effects;
 using SadConsole.Input;
 using SadConsole.Renderers;
@@ -16,7 +16,6 @@ namespace SadConsole.Components;
 /// </summary>
 [System.Diagnostics.DebuggerDisplay("Cursor")]
 [DataContract]
-[JsonObject(MemberSerialization = MemberSerialization.OptIn)]
 public class Cursor : IComponent, IDisposable
 {
     private ColoredGlyphBase _cursorCellOriginal;
@@ -59,6 +58,7 @@ public class Cursor : IComponent, IDisposable
     /// <summary>
     /// Used in rendering. The cell after the effect has been applied.
     /// </summary>
+    [JsonIgnore]
     public ColoredGlyphBase CursorRenderCellActiveState => _cursorCell;
 
     /// <summary>
@@ -98,6 +98,7 @@ public class Cursor : IComponent, IDisposable
     /// <summary>
     /// Sets the glyph used in rendering. A shortcut to <see cref="CursorRenderCell"/>.
     /// </summary>
+    [JsonIgnore]
     public int CursorGlyph
     {
         get => _cursorCellOriginal.Glyph;
@@ -137,6 +138,7 @@ public class Cursor : IComponent, IDisposable
     /// <summary>
     /// When <see langword="false"/>, prevents the <see cref="CursorRenderEffect"/> from being applied.
     /// </summary>
+    [JsonIgnore]
     public bool ApplyCursorEffect
     {
         get => _applyCursorEffect;
@@ -187,6 +189,7 @@ public class Cursor : IComponent, IDisposable
     /// <summary>
     /// When <see langword="true"/>, printing characters to the end of a line won't wrap to the next line. Defaults to <see langword="false"/>, which moves the cursor to the next line if printing goes past the end of the line.
     /// </summary>
+    [JsonIgnore]
     public bool DisablePrintAutomaticLineFeed { get; set; } = false;
 
     /// <summary>
@@ -204,6 +207,7 @@ public class Cursor : IComponent, IDisposable
     /// <summary>
     /// Gets or sets the row of the cursor position.
     /// </summary>
+    [JsonIgnore]
     public int Row
     {
         get => _position.Y;
@@ -213,6 +217,7 @@ public class Cursor : IComponent, IDisposable
     /// <summary>
     /// Gets or sets the column of the cursor position.
     /// </summary>
+    [JsonIgnore]
     public int Column
     {
         get => _position.X;

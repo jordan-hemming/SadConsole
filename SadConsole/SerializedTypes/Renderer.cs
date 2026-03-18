@@ -1,5 +1,6 @@
 ﻿using System;
-using Newtonsoft.Json;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using SadConsole.Renderers;
 
 namespace SadConsole.SerializedTypes;
@@ -10,18 +11,27 @@ namespace SadConsole.SerializedTypes;
 public class RendererJsonConverter : JsonConverter<IRenderer>
 {
     /// <inheritdoc/>
-    public override void WriteJson(JsonWriter writer, IRenderer? value, JsonSerializer serializer)
+    public override IRenderer? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
-        if (value != null)
-            writer.WriteValue(value.Name);
+        if (reader.TokenType == JsonTokenType.Null)
+        {
+            reader.Read();
+            return null;
+        }
+
+        string? name = reader.GetString();
+        if (name is null)
+            return null;
+
+        return GameHost.Instance.GetRenderer(name);
     }
 
     /// <inheritdoc/>
-    public override IRenderer? ReadJson(JsonReader reader, Type objectType, IRenderer? existingValue, bool hasExistingValue, JsonSerializer serializer)
+    public override void Write(Utf8JsonWriter writer, IRenderer? value, JsonSerializerOptions options)
     {
-        if (reader.Value is null)
-            return null;
-
-        return GameHost.Instance.GetRenderer((string)reader.Value);
+        if (value is null)
+            writer.WriteNullValue();
+        else
+            writer.WriteStringValue(value.Name);
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Text.Json.Serialization;
 using SadConsole.Components;
 using SadConsole.Input;
 using SadRogue.Primitives;
@@ -10,6 +11,15 @@ namespace SadConsole;
 /// <summary>
 /// A generic object processed by SadConsole. Provides parent/child, components, position, and input callbacks.
 /// </summary>
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
+[JsonDerivedType(typeof(ScreenObject), "SadConsole.ScreenObject")]
+[JsonDerivedType(typeof(ScreenSurface), "SadConsole.ScreenSurface")]
+[JsonDerivedType(typeof(Console), "SadConsole.Console")]
+[JsonDerivedType(typeof(AnimatedScreenObject), "SadConsole.AnimatedScreenObject")]
+[JsonDerivedType(typeof(UI.Window), "SadConsole.UI.Window")]
+[JsonDerivedType(typeof(UI.ControlsConsole), "SadConsole.UI.ControlsConsole")]
+[JsonDerivedType(typeof(LayeredScreenSurface), "SadConsole.LayeredScreenSurface")]
+[JsonDerivedType(typeof(Entities.Entity), "SadConsole.Entities.Entity")]
 public interface IScreenObject : IPositionable, IComponentHost
 {
     /// <summary>

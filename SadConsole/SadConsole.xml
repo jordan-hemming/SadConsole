@@ -490,7 +490,7 @@
             <param name="font">The font used with this animation.</param>
             <param name="fontSize">The size of the font.</param>
         </member>
-        <member name="M:SadConsole.AnimatedScreenObject.#ctor(System.String,SadConsole.IFont,SadRogue.Primitives.Point,System.Collections.Generic.IEnumerable{SadConsole.ICellSurface})">
+        <member name="M:SadConsole.AnimatedScreenObject.#ctor(System.String,SadConsole.IFont,SadRogue.Primitives.Point,System.Collections.Generic.List{SadConsole.ICellSurface})">
             <summary>
             Creates a new animation with the specified name, font, font size, and frames.
             </summary>
@@ -10047,11 +10047,22 @@
             <param name="componentsMouse">The mouse collection.</param>
             <param name="componentsEmpty">The empty collection.</param>
         </member>
-        <member name="M:SadConsole.ScreenObject.OnSerializingMethod(System.Runtime.Serialization.StreamingContext)">
+        <member name="P:SadConsole.ScreenObject.SerializedChildren">
             <summary>
-            Nothing.
+            Serialization bridge for <see cref="P:SadConsole.ScreenObject.Children"/>. System.Text.Json serializes and deserializes this property
+            because <see cref="P:SadConsole.ScreenObject.Children"/> is a read-only collection type.
             </summary>
-            <param name="context">Nothing.</param>
+        </member>
+        <member name="P:SadConsole.ScreenObject.SerializedChildrenLocked">
+            <summary>
+            Serialization bridge for <see cref="!:ScreenObjectCollection.IsLocked"/> on <see cref="P:SadConsole.ScreenObject.Children"/>.
+            </summary>
+        </member>
+        <member name="P:SadConsole.ScreenObject.SerializedComponents">
+            <summary>
+            Serialization bridge for <see cref="P:SadConsole.ScreenObject.SadComponents"/>. System.Text.Json serializes and deserializes this property
+            because <see cref="P:SadConsole.ScreenObject.SadComponents"/> is an <see cref="T:System.Collections.ObjectModel.ObservableCollection`1"/> whose setter is protected.
+            </summary>
         </member>
         <member name="T:SadConsole.ScreenObjectCollection">
             <summary>
@@ -10324,6 +10335,14 @@
             Creates a new screen object wrapping an existing surface.
             </summary>
             <param name="surface">The surface.</param>
+            <param name="font">The font to use with the surface. Defaults to <see cref="P:SadConsole.GameHost.DefaultFont"/>.</param>
+            <param name="fontSize">The font size. Defaults to the default font size.</param>
+        </member>
+        <member name="M:SadConsole.ScreenSurface.#ctor(SadConsole.ICellSurface,SadConsole.IFont,SadRogue.Primitives.Point)">
+            <summary>
+            Creates a new screen object wrapping an existing surface. Used by the JSON deserializer.
+            </summary>
+            <param name="surface">The surface.</param>
             <param name="font">The font to use with the surface.</param>
             <param name="fontSize">The font size.</param>
         </member>
@@ -10477,15 +10496,454 @@
         <member name="M:SadConsole.ScreenSurface.ProcessMouse(SadConsole.Input.MouseScreenObjectState)">
             <inheritdoc/>
         </member>
+        <member name="T:SadConsole.Serialization.SadConsoleJsonContext">
+            <summary>
+            Source-generated <see cref="T:System.Text.Json.Serialization.JsonSerializerContext"/> covering all types used by SadConsole serialization.
+            </summary>
+        </member>
+        <member name="M:SadConsole.Serialization.SadConsoleJsonContext.CreateOptions">
+            <summary>
+            Creates a <see cref="T:System.Text.Json.JsonSerializerOptions"/> instance pre-configured with all SadConsole converters
+            and the source-generated <see cref="T:SadConsole.Serialization.SadConsoleJsonContext"/> as the type info resolver.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Boolean">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Byte">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Char">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Single">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.AnimatedScreenObject">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.AnimationState">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.CellDecorator">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.CellDecoratorArray">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.CellSurface">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ColoredGlyph">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ColoredGlyphArray">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ColoredGlyphAndEffect">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ColoredGlyphAndEffectArray">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ColoredGlyphBase">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ColoredGlyphState">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ColoredString">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Cursor">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.IComponent">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.IComponentArray">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.LayeredSurface">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.SurfaceComponentFollowTarget">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Timer">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Console">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ICellEffect">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.AnimatedAppearanceComponent">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Entity">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Animated">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.SingleCell">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.EntityManager">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.FocusBehavior">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.GlyphDefinition">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.HorizontalAlignment">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ICellSurface">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.IFont">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.IScreenObject">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.IScreenObjectArray">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ITexture">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.LayeredScreenSurface">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Mirror">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Playscii">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Frame">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.FrameArray">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Layer">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.LayerArray">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Tile">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.TileArray">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.IRenderer">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.IRenderStep">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.SadFont">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ScreenObject">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ScreenObjectCollection">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ScreenSurface">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ColoredGlyphSerialized">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ColorSerialized">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.FontSerialized">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ControlHost">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ControlBase">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ControlStates">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.IContainer">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ControlsConsole">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ThemeStates">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Window">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Color">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Point">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Rectangle">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.DictionaryInt32Rectangle">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.DictionaryStringGlyphDefinition">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ListCellDecorator">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ListICellSurface">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ListIRenderStep">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.ObservableCollectionIComponent">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.TimeSpan">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Int32">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Int32Array">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Object">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.String">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.UInt32">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.Default">
+            <summary>
+            The default <see cref="T:System.Text.Json.Serialization.JsonSerializerContext"/> associated with a default <see cref="T:System.Text.Json.JsonSerializerOptions"/> instance.
+            </summary>
+        </member>
+        <member name="P:SadConsole.Serialization.SadConsoleJsonContext.GeneratedSerializerOptions">
+            <summary>
+            The source-generated options associated with this context.
+            </summary>
+        </member>
+        <member name="M:SadConsole.Serialization.SadConsoleJsonContext.#ctor">
+            <inheritdoc/>
+        </member>
+        <member name="M:SadConsole.Serialization.SadConsoleJsonContext.#ctor(System.Text.Json.JsonSerializerOptions)">
+            <inheritdoc/>
+        </member>
+        <member name="M:SadConsole.Serialization.SadConsoleJsonContext.GetTypeInfo(System.Type)">
+            <inheritdoc/>
+        </member>
+        <member name="T:SadConsole.SerializedTypes.CellSurfaceJsonConverter">
+            <summary>
+            JSON converter for <see cref="T:SadConsole.CellSurface"/> that explicitly serializes it as an object,
+            bypassing STJ's collection-type handling (CellSurface implements IEnumerable).
+            </summary>
+        </member>
+        <member name="M:SadConsole.SerializedTypes.CellSurfaceJsonConverter.Read(System.Text.Json.Utf8JsonReader@,System.Type,System.Text.Json.JsonSerializerOptions)">
+            <inheritdoc/>
+        </member>
+        <member name="M:SadConsole.SerializedTypes.CellSurfaceJsonConverter.Write(System.Text.Json.Utf8JsonWriter,SadConsole.CellSurface,System.Text.Json.JsonSerializerOptions)">
+            <inheritdoc/>
+        </member>
+        <member name="T:SadConsole.SerializedTypes.ICellSurfaceJsonConverter">
+            <summary>
+            JSON converter for <see cref="T:SadConsole.ICellSurface"/> that dispatches to <see cref="T:SadConsole.SerializedTypes.CellSurfaceJsonConverter"/>.
+            This avoids STJ's built-in polymorphism on a collection type.
+            </summary>
+        </member>
+        <member name="M:SadConsole.SerializedTypes.ICellSurfaceJsonConverter.Read(System.Text.Json.Utf8JsonReader@,System.Type,System.Text.Json.JsonSerializerOptions)">
+            <inheritdoc/>
+        </member>
+        <member name="M:SadConsole.SerializedTypes.ICellSurfaceJsonConverter.Write(System.Text.Json.Utf8JsonWriter,SadConsole.ICellSurface,System.Text.Json.JsonSerializerOptions)">
+            <inheritdoc/>
+        </member>
         <member name="T:SadConsole.SerializedTypes.ColoredGlyphJsonConverter">
             <summary>
             JSON converter for <see cref="T:SadConsole.ColoredGlyph"/> type.
             </summary>
         </member>
-        <member name="M:SadConsole.SerializedTypes.ColoredGlyphJsonConverter.WriteJson(Newtonsoft.Json.JsonWriter,SadConsole.ColoredGlyph,Newtonsoft.Json.JsonSerializer)">
+        <member name="M:SadConsole.SerializedTypes.ColoredGlyphJsonConverter.Read(System.Text.Json.Utf8JsonReader@,System.Type,System.Text.Json.JsonSerializerOptions)">
             <inheritdoc/>
         </member>
-        <member name="M:SadConsole.SerializedTypes.ColoredGlyphJsonConverter.ReadJson(Newtonsoft.Json.JsonReader,System.Type,SadConsole.ColoredGlyph,System.Boolean,Newtonsoft.Json.JsonSerializer)">
+        <member name="M:SadConsole.SerializedTypes.ColoredGlyphJsonConverter.Write(System.Text.Json.Utf8JsonWriter,SadConsole.ColoredGlyph,System.Text.Json.JsonSerializerOptions)">
             <inheritdoc/>
         </member>
         <member name="T:SadConsole.SerializedTypes.ColoredGlyphSerialized">
@@ -10535,15 +10993,25 @@
             </summary>
             <param name="cell">The serialized cell to convert.</param>
         </member>
+        <member name="T:SadConsole.SerializedTypes.PointJsonConverter">
+            <summary>
+            Converts a <see cref="T:SadRogue.Primitives.Point"/> to/from JSON.
+            </summary>
+            <remarks>
+            <see cref="T:SadRogue.Primitives.Point"/> stores its data in public fields (<c>X</c> and <c>Y</c>),
+            which System.Text.Json does not serialize by default (only public properties are included).
+            This converter explicitly handles those fields.
+            </remarks>
+        </member>
         <member name="T:SadConsole.SerializedTypes.RendererJsonConverter">
             <summary>
             Converts a <see cref="T:SadConsole.Renderers.IRenderer"/> to its <see cref="P:SadConsole.Renderers.IRenderer.Name"/> value and back.
             </summary>
         </member>
-        <member name="M:SadConsole.SerializedTypes.RendererJsonConverter.WriteJson(Newtonsoft.Json.JsonWriter,SadConsole.Renderers.IRenderer,Newtonsoft.Json.JsonSerializer)">
+        <member name="M:SadConsole.SerializedTypes.RendererJsonConverter.Read(System.Text.Json.Utf8JsonReader@,System.Type,System.Text.Json.JsonSerializerOptions)">
             <inheritdoc/>
         </member>
-        <member name="M:SadConsole.SerializedTypes.RendererJsonConverter.ReadJson(Newtonsoft.Json.JsonReader,System.Type,SadConsole.Renderers.IRenderer,System.Boolean,Newtonsoft.Json.JsonSerializer)">
+        <member name="M:SadConsole.SerializedTypes.RendererJsonConverter.Write(System.Text.Json.Utf8JsonWriter,SadConsole.Renderers.IRenderer,System.Text.Json.JsonSerializerOptions)">
             <inheritdoc/>
         </member>
         <member name="T:SadConsole.Serializer">
@@ -10551,26 +11019,14 @@
             Common serialization tasks for SadConsole.
             </summary>
         </member>
-        <member name="T:SadConsole.Serializer.Contracts">
+        <member name="P:SadConsole.Serializer.Options">
             <summary>
-            Registers the default converters for SadConsole objects, when needed.
-            </summary>
-        </member>
-        <member name="M:SadConsole.Serializer.Contracts.ResolveContractConverter(System.Type)">
-            <summary>
-            Resolves the appropriate JSON converter for the specified object type.
-            </summary>
-            <param name="objectType">The type of object to resolve a converter for.</param>
-            <returns>The JSON converter for the type, or null if none is found.</returns>
-        </member>
-        <member name="P:SadConsole.Serializer.Settings">
-            <summary>
-            The settings to use during <see cref="M:SadConsole.Serializer.Save``1(``0,System.String,System.Boolean,Newtonsoft.Json.JsonSerializerSettings)"/> and <see cref="M:SadConsole.Serializer.Load``1(System.String,System.Boolean,Newtonsoft.Json.JsonSerializerSettings)"/>.
+            The options to use during <see cref="M:SadConsole.Serializer.Save``1(``0,System.String,System.Boolean,System.Text.Json.JsonSerializerOptions)"/> and <see cref="M:SadConsole.Serializer.Load``1(System.String,System.Boolean,System.Text.Json.JsonSerializerOptions)"/>.
             </summary>
         </member>
         <member name="M:SadConsole.Serializer.Serialize``1(``0)">
             <summary>
-            A shortcut for serialization that uses <see cref="M:Newtonsoft.Json.JsonConvert.SerializeObject(System.Object,System.Type,Newtonsoft.Json.JsonSerializerSettings)"/> with the <see cref="P:SadConsole.Serializer.Settings"/> property defined by this class.
+            A shortcut for serialization that uses <see cref="M:System.Text.Json.JsonSerializer.Serialize``1(``0,System.Text.Json.JsonSerializerOptions)"/> with the <see cref="P:SadConsole.Serializer.Options"/> property defined by this class.
             </summary>
             <typeparam name="T">The object type to serialize.</typeparam>
             <param name="instance">The object to serialize.</param>
@@ -10578,12 +11034,12 @@
         </member>
         <member name="M:SadConsole.Serializer.Deserialize``1(System.String)">
             <summary>
-            A shortcut for serialization that uses <see cref="M:Newtonsoft.Json.JsonConvert.DeserializeObject(System.String,System.Type,Newtonsoft.Json.JsonSerializerSettings)"/> with the <see cref="P:SadConsole.Serializer.Settings"/> property defined by this class.
+            A shortcut for deserialization that uses <see cref="M:System.Text.Json.JsonSerializer.Deserialize``1(System.String,System.Text.Json.JsonSerializerOptions)"/> with the <see cref="P:SadConsole.Serializer.Options"/> property defined by this class.
             </summary>
             <param name="json">The json string to create an object from.</param>
             <returns>An object created from the <paramref name="json"/> parameter.</returns>
         </member>
-        <member name="M:SadConsole.Serializer.Save``1(``0,System.String,System.Boolean,Newtonsoft.Json.JsonSerializerSettings)">
+        <member name="M:SadConsole.Serializer.Save``1(``0,System.String,System.Boolean,System.Text.Json.JsonSerializerOptions)">
             <summary>
             Serializes the <paramref name="instance"/> to the specified file.
             </summary>
@@ -10591,51 +11047,28 @@
             <param name="instance">The object to serialize.</param>
             <param name="file">The file to save the object to.</param>
             <param name="compress">When true, uses GZIP compression on the json string saved to the <paramref name="file"/></param>
-            <param name="settings">Optional settings to use during serialization. If <see langword="null"/>, uses the <see cref="P:SadConsole.Serializer.Settings"/> property.</param>
+            <param name="options">Optional options to use during serialization. If <see langword="null"/>, uses the <see cref="P:SadConsole.Serializer.Options"/> property.</param>
         </member>
-        <member name="M:SadConsole.Serializer.Load``1(System.String,System.Boolean,Newtonsoft.Json.JsonSerializerSettings)">
+        <member name="M:SadConsole.Serializer.Load``1(System.String,System.Boolean,System.Text.Json.JsonSerializerOptions)">
             <summary>
             Deserializes a new instance of <typeparamref name="T"/> from the specified file.
             </summary>
             <typeparam name="T">The type of object to deserialize.</typeparam>
             <param name="file">The file to load from.</param>
             <param name="isCompressed">When true, indicates that the json <paramref name="file"/> should be decompressed with GZIP compression.</param>
-            <param name="settings">Optional settings to use during deserialization. If <see langword="null"/>, uses the <see cref="P:SadConsole.Serializer.Settings"/> property.</param>
+            <param name="options">Optional options to use during deserialization. If <see langword="null"/>, uses the <see cref="P:SadConsole.Serializer.Options"/> property.</param>
             <returns>A new object instance.</returns>
         </member>
-        <member name="M:SadConsole.Serializer.TryLoad``1(System.String,System.Boolean,``0@,Newtonsoft.Json.JsonSerializerSettings)">
+        <member name="M:SadConsole.Serializer.TryLoad``1(System.String,System.Boolean,``0@,System.Text.Json.JsonSerializerOptions)">
             <summary>
-            Tries to load the file, returning it as the specified tyupe.
+            Tries to load the file, returning it as the specified type.
             </summary>
             <param name="file">The file to load from.</param>
             <param name="isCompressed">When true, indicates that the json <paramref name="file"/> should be decompressed with GZIP compression.</param>
             <param name="obj">The loaded object.</param>
-            <param name="settings">Optional settings to use during deserialization. If <see langword="null"/>, uses the <see cref="P:SadConsole.Serializer.Settings"/> property.</param>
+            <param name="options">Optional options to use during deserialization. If <see langword="null"/>, uses the <see cref="P:SadConsole.Serializer.Options"/> property.</param>
             <typeparam name="T">The type of object to deserialize.</typeparam>
-            <returns></returns>
-        </member>
-        <member name="T:SadConsole.Serializer.LogTraceWriter">
-            <summary>
-            A simple log writer that helps debug the JSON serialization.
-            </summary>
-        </member>
-        <member name="F:SadConsole.Serializer.LogTraceWriter.Log">
-            <summary>
-            THe string containing the log.
-            </summary>
-        </member>
-        <member name="M:SadConsole.Serializer.LogTraceWriter.Trace(System.Diagnostics.TraceLevel,System.String,System.Exception)">
-            <summary>
-            Captures a JSON log event.
-            </summary>
-            <param name="level">The log level.</param>
-            <param name="message">The message.</param>
-            <param name="ex">The exception associated with the log event.</param>
-        </member>
-        <member name="P:SadConsole.Serializer.LogTraceWriter.LevelFilter">
-            <summary>
-            THe level filter for the log.
-            </summary>
+            <returns><see langword="true"/> if the object was loaded successfully; otherwise <see langword="false"/>.</returns>
         </member>
         <member name="T:SadConsole.Settings">
             <summary>
@@ -11763,7 +12196,7 @@
             <code>[a-zA-Z]</code><br/>
             Explanation:<br/>
             <code>
-            ○ Match an ASCII letter.<br/>
+            ○ Match a character in the set [A-Za-z].<br/>
             </code>
             </remarks>
         </member>

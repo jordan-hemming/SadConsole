@@ -1,13 +1,9 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Linq;
-using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using SadConsole.Components;
-using SadConsole.Input;
 using SadRogue.Primitives;
 
 namespace SadConsole;
@@ -17,48 +13,49 @@ namespace SadConsole;
 /// </summary>
 public partial class ScreenObject
 {
-    [DataMember(Name = "Children")]
-    private IScreenObject[]? _childrenSerialized;
-
-    [DataMember(Name = "ChildrenLocked")]
-    private bool _isChildrenLocked;
-
-    [DataMember(Name = "Components")]
-    private IComponent[]? _componentsSerialized;
+    /// <summary>
+    /// Serialization bridge for <see cref="Children"/>. System.Text.Json serializes and deserializes this property
+    /// because <see cref="Children"/> is a read-only collection type.
+    /// </summary>
+    [JsonPropertyName("Children")]
+    public IScreenObject[]? SerializedChildren
+    {
+        get => Children.ToArray();
+        set
+        {
+            if (value == null) return;
+            bool wasLocked = Children.IsLocked;
+            Children.IsLocked = false;
+            foreach (IScreenObject item in value)
+                Children.Add(item);
+            Children.IsLocked = wasLocked;
+            UpdateAbsolutePosition();
+        }
+    }
 
     /// <summary>
-    /// Nothing.
+    /// Serialization bridge for <see cref="ScreenObjectCollection.IsLocked"/> on <see cref="Children"/>.
     /// </summary>
-    /// <param name="context">Nothing.</param>
-    [OnSerializing]
-    protected void OnSerializingMethod(StreamingContext context)
+    [JsonPropertyName("ChildrenLocked")]
+    public bool SerializedChildrenLocked
     {
-        _childrenSerialized = Children.ToArray();
-        _componentsSerialized = SadComponents.ToArray();
-        _isChildrenLocked = Children.IsLocked;
+        get => Children.IsLocked;
+        set => Children.IsLocked = value;
     }
 
-    [OnSerialized]
-    private void OnSerialized(StreamingContext context)
+    /// <summary>
+    /// Serialization bridge for <see cref="SadComponents"/>. System.Text.Json serializes and deserializes this property
+    /// because <see cref="SadComponents"/> is an <see cref="ObservableCollection{T}"/> whose setter is protected.
+    /// </summary>
+    [JsonPropertyName("Components")]
+    public IComponent[]? SerializedComponents
     {
-        _childrenSerialized = null;
-        _componentsSerialized = null;
-    }
-
-    [OnDeserialized]
-    private void OnDeserialized(StreamingContext context)
-    {
-        foreach (IScreenObject item in _childrenSerialized!)
-            Children.Add(item);
-
-        foreach (IComponent item in _componentsSerialized!)
-            SadComponents.Add(item);
-
-        Children.IsLocked = _isChildrenLocked;
-
-        _componentsSerialized = null;
-        _childrenSerialized = null;
-
-        UpdateAbsolutePosition();
+        get => SadComponents.ToArray();
+        set
+        {
+            if (value == null) return;
+            foreach (IComponent item in value)
+                SadComponents.Add(item);
+        }
     }
 }

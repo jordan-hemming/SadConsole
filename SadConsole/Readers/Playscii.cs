@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using SadRogue.Primitives;
 
 namespace SadConsole.Readers;
@@ -147,7 +147,7 @@ public class Playscii
         /// <summary>
         /// Tile character index.
         /// </summary>
-        [JsonProperty("char")]
+        [JsonPropertyName("char")]
         public int glyph;
 
         /// <summary>
@@ -270,11 +270,9 @@ public class Playscii
 
     static Playscii ReadFromStream(StreamReader streamReader)
     {
-        using (JsonTextReader reader = new(streamReader))
-        {
-            JObject o2 = (JObject)JToken.ReadFrom(reader);
-            return o2.ToObject(typeof(Playscii)) as Playscii ?? throw new Exception($"Unable to convert object to {nameof(Playscii)}");
-        }
+        using JsonDocument doc = JsonDocument.Parse(streamReader.BaseStream);
+        return doc.RootElement.Deserialize<Playscii>(Serialization.SadConsoleJsonContext.Default.Options)
+            ?? throw new Exception($"Unable to convert object to {nameof(Playscii)}");
     }
 
     /// <summary>

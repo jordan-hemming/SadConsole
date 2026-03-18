@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using SadConsole.Effects;
 using SadRogue.Primitives;
 
@@ -26,11 +26,13 @@ public partial class Entity
         /// <summary>
         /// When <see langword="true"/>, indicates that this cell is dirty and needs to be redrawn.
         /// </summary>
+        [JsonIgnore]
         public bool IsDirty { get => _glyph.IsDirty; set => _glyph.IsDirty = value; }
 
         /// <summary>
         /// Represents what the entity looks like.
         /// </summary>
+        [JsonIgnore]
         public ColoredGlyphBase Appearance
         {
             get => _glyph;
@@ -50,6 +52,7 @@ public partial class Entity
         /// <summary>
         /// An effect that can be applied to the <see cref="Appearance"/>.
         /// </summary>
+        [JsonIgnore]
         public ICellEffect? Effect
         {
             get => _effect;
@@ -94,7 +97,7 @@ public partial class Entity
         }
 
         [JsonConstructor]
-        private SingleCell(ColoredGlyph appearance, ICellEffect effect)
+        internal SingleCell(ColoredGlyph appearance, ICellEffect effect)
         {
             Appearance = appearance;
             Effect = effect;

@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using SadConsole.Components;
 using SadConsole.Renderers;
 using SadRogue.Primitives;
@@ -12,11 +12,9 @@ namespace SadConsole;
 /// An object that renders a <see cref="ICellSurface"/>.
 /// </summary>
 [DataContract]
-[JsonObject(memberSerialization: MemberSerialization.OptIn)]
 public partial class ScreenSurface : ScreenObject, IDisposable, IScreenSurfaceEditable, ISurfaceSettable, ICellSurfaceResize
 {
     [DataMember(Name = "Font")]
-    [JsonConverter(typeof(SerializedTypes.FontJsonConverter))]
     private IFont _font;
     [DataMember(Name = "FontSize")]
     private Point _fontSize;
@@ -33,14 +31,15 @@ public partial class ScreenSurface : ScreenObject, IDisposable, IScreenSurfaceEd
     private Renderers.IRenderer? _renderer;
 
     /// <inheritdoc/>
+    [JsonIgnore]
     public bool ForceRendererRefresh { get; set; }
 
     /// <inheritdoc/>
+    [JsonIgnore]
     public virtual string DefaultRendererName { get; } = Renderers.Constants.RendererNames.Default;
 
     /// <inheritdoc/>
     [DataMember]
-    [JsonConverter(typeof(SerializedTypes.RendererJsonConverter))]
     public IRenderer? Renderer
     {
         get => _renderer;
@@ -100,6 +99,7 @@ public partial class ScreenSurface : ScreenObject, IDisposable, IScreenSurfaceEd
     /// <summary>
     /// When <see langword="true"/>, indicates that the <see cref="Surface"/> needs to be redrawn; otherwise <see langword="false"/>.
     /// </summary>
+    [JsonIgnore]
     public bool IsDirty
     {
         get => _surface.IsDirty;
@@ -156,6 +156,7 @@ public partial class ScreenSurface : ScreenObject, IDisposable, IScreenSurfaceEd
     }
 
     /// <inheritdoc/>
+    [JsonIgnore]
     public Rectangle AbsoluteArea => new(AbsolutePosition.X, AbsolutePosition.Y, WidthPixels, HeightPixels);
 
     /// <inheritdoc/>
@@ -171,36 +172,43 @@ public partial class ScreenSurface : ScreenObject, IDisposable, IScreenSurfaceEd
     }
 
     /// <inheritdoc/>
+    [JsonIgnore]
     public int WidthPixels => Surface.View.Width * FontSize.X;
 
 
     /// <inheritdoc/>
+    [JsonIgnore]
     public int HeightPixels => Surface.View.Height * FontSize.Y;
 
     /// <summary>
     /// The total width of the console.
     /// </summary>
+    [JsonIgnore]
     public int Width => Surface.Width;
 
 
     /// <summary>
     /// The total height of the console.
     /// </summary>
+    [JsonIgnore]
     public int Height => Surface.Height;
 
     /// <summary>
     /// Gets or sets the visible width of the surface in cells.
     /// </summary>
+    [JsonIgnore]
     public int ViewWidth { get => Surface.ViewWidth; set => Surface.ViewWidth = value; }
 
     /// <summary>
     /// Gets or sets the visible height of the surface in cells.
     /// </summary>
+    [JsonIgnore]
     public int ViewHeight { get => Surface.ViewHeight; set => Surface.ViewHeight = value; }
 
     /// <summary>
     /// The position of the view within the console.
     /// </summary>
+    [JsonIgnore]
     public Point ViewPosition { get => Surface.ViewPosition; set => Surface.ViewPosition = value; }
 
 
@@ -268,16 +276,27 @@ public partial class ScreenSurface : ScreenObject, IDisposable, IScreenSurfaceEd
     /// Creates a new screen object wrapping an existing surface.
     /// </summary>
     /// <param name="surface">The surface.</param>
+    /// <param name="font">The font to use with the surface. Defaults to <see cref="GameHost.DefaultFont"/>.</param>
+    /// <param name="fontSize">The font size. Defaults to the default font size.</param>
+    public ScreenSurface(ICellSurface surface, IFont? font = null, Point? fontSize = null) :
+        this(surface, font ?? GameHost.Instance.DefaultFont, fontSize ?? (font ?? GameHost.Instance.DefaultFont).GetFontSize(GameHost.Instance.DefaultFontSize))
+    {
+    }
+
+    /// <summary>
+    /// Creates a new screen object wrapping an existing surface. Used by the JSON deserializer.
+    /// </summary>
+    /// <param name="surface">The surface.</param>
     /// <param name="font">The font to use with the surface.</param>
     /// <param name="fontSize">The font size.</param>
-    [JsonConstructor]
-    public ScreenSurface(ICellSurface surface, IFont? font = null, Point? fontSize = null)
+    [System.Text.Json.Serialization.JsonConstructor]
+    public ScreenSurface(ICellSurface surface, IFont font, Point fontSize)
     {
         _surface = surface;
         _surface.IsDirtyChanged += _isDirtyChangedEventHandler;
 
         _font = font ?? GameHost.Instance.DefaultFont;
-        FontSize = fontSize ?? _font.GetFontSize(GameHost.Instance.DefaultFontSize);
+        FontSize = fontSize != Point.Zero ? fontSize : _font.GetFontSize(GameHost.Instance.DefaultFontSize);
 
         Renderer = GameHost.Instance.GetRenderer(DefaultRendererName);
     }
